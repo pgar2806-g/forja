@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D1517">
+<meta name="description" content="Forja: registra tu gym y tu comida gratis. Tus datos se quedan en tu celular.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%230D1517%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2219%22%20fill%3D%22none%22%20stroke%3D%22%2324373C%22%20stroke-width%3D%226%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2219%22%20fill%3D%22none%22%20stroke%3D%22%232EC4B6%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%2290%20120%22%20transform%3D%22rotate%28-90%2032%2032%29%22/%3E%3Cg%20fill%3D%22%237FE0D3%22%3E%3Crect%20x%3D%2222%22%20y%3D%2227%22%20width%3D%224%22%20height%3D%2210%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%2238%22%20y%3D%2227%22%20width%3D%224%22%20height%3D%2210%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%2225%22%20y%3D%2230.5%22%20width%3D%2214%22%20height%3D%223%22%20rx%3D%221.5%22/%3E%3C/g%3E%3C/svg%3E">
+<title>Forja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0D1517"/><circle cx="32" cy="32" r="19" fill="none" stroke="#24373C" stroke-width="6"/><circle cx="32" cy="32" r="19" fill="none" stroke="#2EC4B6" stroke-width="6" stroke-linecap="round" stroke-dasharray="90 120" transform="rotate(-90 32 32)"/><g fill="#7FE0D3"><rect x="22" y="27" width="4" height="10" rx="1.5"/><rect x="38" y="27" width="4" height="10" rx="1.5"/><rect x="25" y="30.5" width="14" height="3" rx="1.5"/></g></svg>Forja</div>
+  <button class="sync" id="sync" data-a="tab" data-t="perfil"><b></b><span>Conectando…</span></button>
+</header>
+<main id="main"><p class="boot">Cargando tu app…</p></main>
+<button id="mini" data-a="openWk" hidden></button>
+<nav class="tabs" id="tabs">
+  <button data-a="tab" data-t="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoy</button>
+  <button data-a="tab" data-t="entrenar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/></svg>Entrenar</button>
+  <button data-a="tab" data-t="comida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5V13H17"/></svg>Comida</button>
+  <button data-a="tab" data-t="progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 15l4-5 3 3 5-7"/></svg>Progreso</button>
+  <button data-a="tab" data-t="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button>
+</nav>
+<section id="wk" hidden></section>
+<div id="sheets"></div>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script src="micro.js"></script>
+</body>
+</html>

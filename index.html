@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D1517">
+<title>Forja · entrena y come mejor</title>
+<meta name="description" content="Forja es una app gratis para registrar tus entrenos y tu comida. Se instala en tu celular y tus datos se quedan contigo.">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1517;--card:#162226;--line:#24373C;--tx:#E8F2F1;--mut:#93A9A7;--acc:#2EC4B6;--acc2:#7FE0D3;--on:#04201D}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--tx);font-family:Manrope,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;overflow-x:hidden}
+#dots{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:22px 20px 40px}
+nav{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.brand svg{width:34px;height:34px}
+.hero{display:grid;gap:36px;align-items:center;padding:56px 0 40px}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr;padding:90px 0 60px}}
+h1{font-size:clamp(36px,7vw,62px);line-height:1.04;letter-spacing:-.02em;font-weight:800}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mut);font-size:18px;line-height:1.55;margin:18px 0 28px;max-width:34em}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--on);font-weight:800;font-size:17px;padding:16px 26px;border-radius:16px;text-decoration:none;transition:transform .15s,background .15s;box-shadow:0 10px 30px -10px rgba(46,196,182,.55)}
+.cta:hover{background:var(--acc2);transform:translateY(-2px)}
+.cta:active{transform:scale(.97)}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+.phone{justify-self:center;width:min(300px,78vw);aspect-ratio:9/18;border-radius:38px;background:linear-gradient(160deg,#18282C,#0F1A1C);border:1px solid var(--line);padding:22px 18px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:14px;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.ring{width:150px;height:150px;margin:10px auto 4px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:377;stroke-dashoffset:377;animation:fill 2.2s .4s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fill{to{stroke-dashoffset:110}}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mut);font-weight:600}
+.ring b span{display:block;font-size:26px;color:var(--tx);font-weight:800}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;display:flex;justify-content:space-between;color:var(--mut)}
+.mini strong{color:var(--tx)}
+h2{font-size:clamp(26px,4.5vw,36px);font-weight:800;letter-spacing:-.01em;margin:30px 0 20px}
+.grid{display:grid;gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:rgba(22,34,38,.85);border:1px solid var(--line);border-radius:20px;padding:22px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card svg{width:30px;height:30px;color:var(--acc2);margin-bottom:12px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--mut);line-height:1.55;font-size:15px}
+.steps{display:grid;gap:14px}
+@media(min-width:700px){.steps{grid-template-columns:1fr 1fr}}
+.steps ol{padding-left:20px;color:var(--mut);line-height:1.8}
+.steps b{color:var(--tx)}
+.privacy{margin-top:34px;padding:22px;border-radius:20px;border:1px dashed var(--line);color:var(--mut);line-height:1.6}
+.privacy strong{color:var(--tx)}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:46px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ring .fg{stroke-dashoffset:110}}
+</style>
+</head>
+<body>
+<canvas id="dots"></canvas>
+<div class="wrap">
+  <nav>
+    <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0D1517"/><circle cx="32" cy="32" r="19" fill="none" stroke="#24373C" stroke-width="6"/><circle cx="32" cy="32" r="19" fill="none" stroke="#2EC4B6" stroke-width="6" stroke-linecap="round" stroke-dasharray="90 120" transform="rotate(-90 32 32)"/><g fill="#7FE0D3"><rect x="22" y="27" width="4" height="10" rx="1.5"/><rect x="38" y="27" width="4" height="10" rx="1.5"/><rect x="25" y="30.5" width="14" height="3" rx="1.5"/></g></svg>Forja</div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <!-- frase provisional: confirmar con Piero -->
+      <p class="tag" style="color:var(--acc2);font-weight:700;letter-spacing:.04em;margin-bottom:12px">Entrena y come mejor</p>
+      <h1>Tu gym y tu comida, <em>en una sola app gratis.</em></h1>
+      <p class="lead">Arma tus rutinas, registra cada serie y lleva tus calorías y macros. Forja se instala en tu celular como cualquier app y no te cobra nada.</p>
+      <a class="cta" href="app/">Abrir Forja
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="note">Sin cuenta, sin anuncios. Funciona sin internet una vez abierta.</p>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="ring"><svg viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="60"/><circle class="fg" cx="70" cy="70" r="60"/></svg><b><span>Hoy</span>kcal y entreno</b></div>
+      <div class="mini"><span>Press banca</span><strong>4 series</strong></div>
+      <div class="mini"><span>Proteína</span><strong>tu meta diaria</strong></div>
+      <div class="mini"><span>Agua</span><strong>vasos del día</strong></div>
+    </div>
+  </section>
+
+  <h2 class="rv">Todo lo que necesitas</h2>
+  <div class="grid">
+    <div class="card rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/></svg><h3>Gym</h3><p>Rutinas ilimitadas, 70 ejercicios con consejos de técnica, temporizador de descanso, récords personales y calculadora de discos.</p></div>
+    <div class="card rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5V13H17"/></svg><h3>Comida</h3><p>Buscador de alimentos, porciones, macros, agua, tus propios alimentos y copiar el día anterior en un toque.</p></div>
+    <div class="card rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 15l4-5 3 3 5-7"/></svg><h3>Progreso</h3><p>Gráficos de peso y fuerza, medidas corporales y fotos de antes y después para ver tu avance.</p></div>
+  </div>
+
+  <h2 class="rv">Instálala en tu celular</h2>
+  <div class="steps">
+    <div class="card rv"><h3>Android</h3><ol><li>Abre Forja en <b>Chrome</b>.</li><li>En la app, entra a <b>Perfil</b> y toca <b>Instalar Forja</b>, o en el menú ⋮ elige <b>Instalar app</b>.</li><li>Listo: aparece con su ícono en tu pantalla.</li></ol></div>
+    <div class="card rv"><h3>iPhone</h3><ol><li>Abre Forja en <b>Safari</b>.</li><li>Toca <b>Compartir</b> y luego <b>Agregar a inicio</b>.</li><li>Ábrela desde el ícono como cualquier app.</li></ol></div>
+  </div>
+
+  <div class="privacy rv"><strong>Tus datos son tuyos.</strong> Todo lo que registras se guarda solo en tu celular, no en un servidor. Desde Perfil puedes descargar un respaldo y restaurarlo en otro equipo.</div>
+
+  <footer>Forja · hecho en Huaraz<p class="legal" style="font-size:.82rem;opacity:.75;margin:12px 0 0">Tus datos se guardan solo en tu celular. Forja no reemplaza a un médico o nutricionista. Para mayores de 18 años. <a href="/privacidad/">Privacidad</a></p></footer>
+</div>
+<script>
+(()=>{const c=document.getElementById('dots'),x=c.getContext('2d');let w,h,dpr,mx=-999,my=-999,tx=-999,ty=-999,raf=0;const G=26,lite=(navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4;const R=lite?110:150;
+function size(){dpr=Math.min(window.devicePixelRatio||1,lite?1:2);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);draw()}
+function draw(){raf=0;mx+=(tx-mx)*.18;my+=(ty-my)*.18;x.clearRect(0,0,w,h);for(let i=G/2;i<w;i+=G)for(let j=G/2;j<h;j+=G){const d=Math.hypot(i-mx,j-my),k=d<R?1-d/R:0;x.fillStyle=k?`rgba(46,196,182,${.18+.6*k})`:'rgba(147,169,167,.13)';x.beginPath();x.arc(i,j,1.1+1.6*k,0,7);x.fill()}if(Math.abs(tx-mx)>.5||Math.abs(ty-my)>.5)raf=requestAnimationFrame(draw)}
+function mv(e){tx=e.clientX;ty=e.clientY;if(mx<-900){mx=tx;my=ty}if(!raf)raf=requestAnimationFrame(draw)}
+addEventListener('pointermove',mv,{passive:true});addEventListener('pointerdown',mv,{passive:true});addEventListener('resize',size);size();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(el=>io.observe(el));})();
+</script>
+</body>
+</html>
